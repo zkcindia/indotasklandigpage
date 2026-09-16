@@ -10,6 +10,8 @@ import {
   FaChartLine,
   FaBolt,
   FaMobileAlt,
+  FaLayerGroup,
+  FaUserCog
 } from "react-icons/fa";
 import { useState } from "react";
 
@@ -89,6 +91,25 @@ export default function FeaturesSection() {
       iconBg: "bg-orange-500/10",
       gradient: "bg-gradient-to-br from-orange-500 to-orange-600",
     },
+
+    {
+  icon: FaLayerGroup,
+  title: "Bulk Task Management",
+  desc: "Create, assign and manage multiple tasks at once with powerful bulk actions.",
+  bg: "from-cyan-100 to-cyan-50",
+  color: "text-cyan-600",
+  iconBg: "bg-cyan-500/10",
+  gradient: "bg-gradient-to-br from-cyan-500 to-cyan-600",
+},
+{
+  icon: FaUserCog,
+  title: "User Controls",
+  desc: "Manage users, roles, permissions, and task access from one centralized dashboard.",
+  bg: "from-fuchsia-100 to-fuchsia-50",
+  color: "text-fuchsia-600",
+  iconBg: "bg-fuchsia-500/10",
+  gradient: "bg-gradient-to-br from-fuchsia-500 to-fuchsia-600",
+},
   ];
 
   return (
@@ -121,7 +142,7 @@ export default function FeaturesSection() {
         </div>
 
         {/* Feature Grid - Just slightly smaller */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {features.map((item, index) => {
             const Icon = item.icon;
             const isHovered = hoveredIndex === index;
@@ -135,7 +156,7 @@ export default function FeaturesSection() {
               >
                 {/* Feature Card - Just slightly smaller */}
                 <div className={`
-                  relative bg-white rounded-xl p-6 border border-gray-200
+                  relative bg-white rounded-xl p-4 border border-gray-200
                   transition-all duration-300 ease-out
                   group-hover:scale-[1.02] group-hover:shadow-lg
                   h-full flex flex-col
@@ -144,7 +165,7 @@ export default function FeaturesSection() {
                   
                   {/* Icon Container - Just slightly smaller */}
                   <div className={`
-                    w-14 h-14 rounded-xl ${item.iconBg} mb-6
+                    w-10 h-10 rounded-xl ${item.iconBg} mb-4
                     flex items-center justify-center
                     transition-transform duration-300
                     group-hover:scale-105

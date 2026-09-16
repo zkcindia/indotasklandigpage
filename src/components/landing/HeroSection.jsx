@@ -9,7 +9,8 @@ import {
   FaUsers,
   FaClipboardList,
   FaCamera,
-  FaUserCheck
+  FaUserCheck,
+  FaTasks
 } from "react-icons/fa";
 import WatchDemoPopup from "./WatchDemoPopup";
 
@@ -78,9 +79,9 @@ const HeroSection = () => {
 </WatchDemoPopup>
           </div>
           
-          {/* FEATURES */}
+   
  {/* FEATURES */}
-<div className="flex flex-wrap justify-center gap-6 max-w-5xl mx-auto mb-16 mt-1">
+<div className="flex flex-wrap justify-center gap-2 max-w-7xl mx-auto mb-16 mt-1">
 
   {/* Admin Controls */}
   <div className="text-center w-[140px]">
@@ -96,7 +97,7 @@ const HeroSection = () => {
   {/* User Tasks */}
   <div className="text-center w-[140px]">
     <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-2">
-      <FaUsers className="h-5 w-5 text-green-600" />
+      <FaTasks className="h-5 w-5 text-green-600" />
     </div>
     <div className="font-medium text-sm">User Tasks</div>
     <div className="text-xs text-gray-500">
@@ -145,6 +146,26 @@ const HeroSection = () => {
     <div className="font-medium text-sm">Image Proof</div>
     <div className="text-xs text-gray-500">
       Photo verify
+    </div>
+  </div>
+
+    <div className="text-center w-[140px]">
+    <div className="h-10 w-10 bg-teal-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+      <FaTasks className="h-5 w-5 text-teal-600" />
+    </div>
+    <div className="font-medium text-sm">Bulk Tasks</div>
+    <div className="text-xs text-gray-500">
+      Bulk Task assign
+    </div>
+  </div>
+
+      <div className="text-center w-[140px]">
+    <div className="h-10 w-10 bg-teal-100 rounded-lg flex items-center justify-center mx-auto mb-2">
+      <FaUsers className="h-5 w-5 text-teal-600" />
+    </div>
+    <div className="font-medium text-sm">User Managments</div>
+    <div className="text-xs text-gray-500">
+      User Controls
     </div>
   </div>
 

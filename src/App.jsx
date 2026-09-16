@@ -116,6 +116,7 @@ import Features from "./components/pages/Features";
 import WatchDemoPopup from "./components/landing/WatchDemoPopup";
 import About from "./components/pages/About";
 import Terms from "./components/pages/Terms";
+import PrivacyPolicy from "./components/pages/PrivacyPolicy";
 
 export default function TeamForTasksSite() {
   const [billingAnnual, setBillingAnnual] = useState(true);
@@ -203,6 +204,18 @@ export default function TeamForTasksSite() {
           <div className="min-h-screen bg-white">
             <Navbar />
             <Terms />
+            <Footer />
+          </div>
+        }
+      />
+
+            {/* privacy PAGE */}
+      <Route
+        path="/privacy"
+        element={
+          <div className="min-h-screen bg-white">
+            <Navbar />
+            <PrivacyPolicy />
             <Footer />
           </div>
         }

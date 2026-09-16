@@ -1,89 +1,333 @@
-import React from "react";
-import { FaEnvelope } from "react-icons/fa";
+import React, { useState } from "react";
+import axios from "axios";
+import {
+  FaEnvelope,
+  FaUser,
+  FaPhoneAlt,
+  FaCommentAlt,
+  FaPaperPlane,
+} from "react-icons/fa";
 
 export default function Contact() {
-  return (
-    <div className="bg-white"> {/* removed min-h-screen to fix footer gap */}
-      
-      {/* HEADER */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-white via-gray-50 to-gray-100">
-        
-        {/* Geometric Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-10 left-10 w-64 h-64 border border-gray-300 rounded-full"></div>
-          <div className="absolute bottom-10 right-10 w-48 h-48 border border-gray-300 rounded-full"></div>
-          <div className="absolute top-1/2 left-1/4 w-32 h-32 border border-gray-300 rotate-45"></div>
-        </div>
-        
-        <div className="relative max-w-7xl mx-auto px-6 pt-6 pb-6">
-          <div className="text-center max-w-3xl mx-auto">
-            
-            <div className="inline-flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span className="text-sm font-semibold text-emerald-600 uppercase tracking-wider">
-                Contact Us
-              </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            </div>
-            
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Let's Connect &<br />
-              <span className="relative">
-                <span className="relative z-10">Build Something Great</span>
-                <svg
-                  className="absolute -bottom-2 left-0 w-full h-3 text-emerald-300"
-                  viewBox="0 0 300 20"
-                >
-                  <path
-                    d="M0,10 Q75,5 150,10 T300,10"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="6"
-                  />
-                </svg>
-              </span>
-            </h1>
-            
-            <p className="text-lg text-gray-600 mt-6">
-              We're here to support your journey with IndoTask. Reach out for partnerships, support, or just to say hello.
-            </p>
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
 
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+
+      const response = await axios.post(
+        // "http://192.168.29.78:8000/superadmin/contact/",
+                "https://indotaskbg.indotask.com/superadmin/contact/",
+        formData,
+        {
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      alert(
+        response.data?.message || "Message sent successfully!"
+      );
+
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      alert(
+        error.response?.data?.message ||
+          "Failed to send message. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="bg-white">
+
+      {/* Header */}
+      <div className="relative bg-gradient-to-br from-white via-gray-50 to-gray-100">
+        <div className="max-w-7xl mx-auto px-6 py-8 text-center">
+
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+
+            <span className="text-sm font-semibold text-emerald-600 uppercase tracking-wider">
+              Contact Us
+            </span>
+
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
           </div>
+
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+            Let's Connect &{" "}
+            <span className="text-emerald-600">
+              Build Something Great
+            </span>
+          </h1>
+
+          <p className="mt-3 text-sm md:text-base text-gray-600">
+            We're here to support your journey with IndoTask.
+          </p>
+
         </div>
       </div>
 
 
-      {/* MAIN CONTENT - FLEX BASED */}
-      <div className="flex justify-center items-center py-12 px-6 bg-emerald-50">
+      {/* Contact */}
+      <div className="bg-emerald-50 py-10 px-4">
 
-        <div className="w-full max-w-xl py-6">
+        <div
+          className="
+            max-w-4xl mx-auto
+            bg-white
+            border border-gray-200
+            rounded-2xl
+            shadow-sm
+            p-6 md:p-8
+            flex flex-col md:flex-row
+          "
+        >
 
-          <div className="bg-white border border-emerald-100 shadow-md rounded-xl p-12 text-center transition duration-300 hover:shadow-lg">
+          {/* Left - Email */}
+          <div className="md:w-[38%] flex flex-col justify-center items-center md:items-start text-center md:text-left md:pr-6">
 
-            {/* Icon */}
-            <div className="flex justify-center mb-5">
-              <div className="h-14 w-14 rounded-lg bg-emerald-600 flex items-center justify-center">
-                <FaEnvelope className="text-white text-lg" />
-              </div>
+            <div className="flex items-center gap-3 mb-3">
+              <h2 className="text-xl font-bold text-gray-900 ms-2">
+                Email Support :
+              </h2>
             </div>
 
-            {/* Heading */}
-            <h2 className="text-xl font-semibold text-gray-900 mb-3">
-              Email Support
-            </h2>
-
-            <p className="text-gray-600 text-sm mb-6">
-              Need assistance? Our team is ready to help you.
+            <p className="text-sm text-gray-500 leading-relaxed ms-2">
+              Need assistance?
+              <br />
+              Our team is ready to help you...
             </p>
 
-            {/* Email Button */}
             <a
               href="mailto:support@indotask.com"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-sm font-medium rounded-md hover:bg-emerald-700 transition"
+              className="
+                mt-4 ms-2
+                inline-flex items-center gap-2
+                text-xl font-semibold
+                text-emerald-700
+                hover:text-emerald-800
+              "
             >
-              <FaEnvelope className="text-sm" />
+              <FaEnvelope className="text-xl" />
               support@indotask.com
             </a>
+
+          </div>
+
+
+          {/* Center Border */}
+          <div className="hidden md:block w-px bg-gray-200" />
+
+
+          {/* Right - Form */}
+          <div className="md:w-[62%] md:pl-8 mt-8 md:mt-0">
+
+            <h2 className="text-xl font-bold text-gray-900 mb-1">
+              Send Us a Message
+            </h2>
+
+            <p className="text-xs text-gray-500 mb-5">
+              Fill out the form and we'll get back to you.
+            </p>
+
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-4"
+            >
+
+              {/* Name + Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                {/* Name */}
+                <div>
+                  <label className="text-xs font-semibold text-gray-700">
+                    Name
+                  </label>
+
+                  <div className="relative mt-1.5">
+
+                    <FaUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs" />
+
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      required
+                      className="
+                        w-full
+                        pl-9 pr-3 py-2.5
+                        text-sm
+                        bg-gray-50
+                        border border-gray-200
+                        rounded-lg
+                        outline-none
+                        focus:bg-white
+                        focus:border-emerald-500
+                      "
+                    />
+
+                  </div>
+                </div>
+
+
+                {/* Email */}
+                <div>
+                  <label className="text-xs font-semibold text-gray-700">
+                    Email
+                  </label>
+
+                  <div className="relative mt-1.5">
+
+                    <FaEnvelope className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs" />
+
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Your email"
+                      required
+                      className="
+                        w-full
+                        pl-9 pr-3 py-2.5
+                        text-sm
+                        bg-gray-50
+                        border border-gray-200
+                        rounded-lg
+                        outline-none
+                        focus:bg-white
+                        focus:border-emerald-500
+                      "
+                    />
+
+                  </div>
+                </div>
+
+              </div>
+
+
+              {/* Phone */}
+              <div>
+                <label className="text-xs font-semibold text-gray-700">
+                  Phone Number
+                </label>
+
+                <div className="relative mt-1.5">
+
+                  <FaPhoneAlt className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs" />
+
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="Your phone number"
+                    required
+                    className="
+                      w-full
+                      pl-9 pr-3 py-2.5
+                      text-sm
+                      bg-gray-50
+                      border border-gray-200
+                      rounded-lg
+                      outline-none
+                      focus:bg-white
+                      focus:border-emerald-500
+                    "
+                  />
+
+                </div>
+              </div>
+
+
+              {/* Message */}
+              <div>
+                <label className="text-xs font-semibold text-gray-700">
+                  Message
+                </label>
+
+                <div className="relative mt-1.5">
+
+                  <FaCommentAlt className="absolute left-3 top-3 text-gray-400 text-xs" />
+
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows={4}
+                    placeholder="Write your message..."
+                    required
+                    className="
+                      w-full
+                      pl-9 pr-3 py-2.5
+                      text-sm
+                      bg-gray-50
+                      border border-gray-200
+                      rounded-lg
+                      outline-none
+                      resize-none
+                      focus:bg-white
+                      focus:border-emerald-500
+                    "
+                  />
+
+                </div>
+              </div>
+
+
+              {/* Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="
+                  w-full
+                  flex items-center justify-center gap-2
+                  py-2.5
+                  rounded-lg
+                  bg-emerald-600
+                  hover:bg-emerald-700
+                  disabled:bg-emerald-400
+                  text-white
+                  text-sm font-semibold
+                  transition
+                "
+              >
+                <FaPaperPlane className="text-xs" />
+
+                {loading ? "Sending..." : "Send Message"}
+              </button>
+
+            </form>
 
           </div>
 
