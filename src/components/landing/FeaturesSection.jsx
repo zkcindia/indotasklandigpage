@@ -126,7 +126,7 @@ export default function FeaturesSection() {
           </div>
           
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
-            Everything you need to
+            Everything you need to{" "}
             <span className="relative inline-block ml-2">
               <span className="relative z-10">run tasks efficiently</span>
               <svg className="absolute -bottom-1 left-0 w-full h-2 text-green-500/40" viewBox="0 0 500 20">

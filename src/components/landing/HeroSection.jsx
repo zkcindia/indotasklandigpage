@@ -163,7 +163,7 @@ const HeroSection = () => {
     <div className="h-10 w-10 bg-teal-100 rounded-lg flex items-center justify-center mx-auto mb-2">
       <FaUsers className="h-5 w-5 text-teal-600" />
     </div>
-    <div className="font-medium text-sm">User Managments</div>
+    <div className="font-medium text-sm">User Management</div>
     <div className="text-xs text-gray-500">
       User Controls
     </div>

@@ -117,6 +117,42 @@ import WatchDemoPopup from "./components/landing/WatchDemoPopup";
 import About from "./components/pages/About";
 import Terms from "./components/pages/Terms";
 import PrivacyPolicy from "./components/pages/PrivacyPolicy";
+import NotFound from "./components/pages/NotFound";
+
+const SITE_NAME = "IndoTask";
+const PAGE_META = {
+  "/": {
+    title: "IndoTask – Task Management with Verification for Teams",
+    description:
+      "IndoTask is a task management platform that helps teams assign responsibilities, track progress and verify task completion with image proof, repeat tasks, SOP templates and daily reports.",
+  },
+  "/features": {
+    title: `Features – ${SITE_NAME}`,
+    description:
+      "Task workflows, verification with image proof, repeat tasks, SOP templates, bulk tasks, user controls and daily reports in IndoTask.",
+  },
+  "/about": {
+    title: `About – ${SITE_NAME}`,
+    description:
+      "IndoTask brings structured workflows, visual verification and real-time tracking to daily team operations.",
+  },
+  "/contactus": {
+    title: `Contact – ${SITE_NAME}`,
+    description: "Get in touch with the IndoTask team for support or a demo.",
+  },
+  "/privacy": {
+    title: `Privacy Policy – ${SITE_NAME}`,
+    description: "How IndoTask collects, uses and protects your information.",
+  },
+  "/terms": {
+    title: `Terms & Conditions – ${SITE_NAME}`,
+    description: "Terms and conditions for using the IndoTask platform.",
+  },
+};
+const NOT_FOUND_META = {
+  title: `Page not found – ${SITE_NAME}`,
+  description: "The page you are looking for does not exist.",
+};
 
 export default function TeamForTasksSite() {
   const [billingAnnual, setBillingAnnual] = useState(true);
@@ -124,6 +160,13 @@ export default function TeamForTasksSite() {
 
     useEffect(() => {
     window.scrollTo(0, 0);
+
+    const path = location.pathname.replace(/\/+$/, "") || "/";
+    const meta = PAGE_META[path] || NOT_FOUND_META;
+    document.title = meta.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", meta.description);
   }, [location.pathname]);
 
   return (
@@ -221,7 +264,17 @@ export default function TeamForTasksSite() {
         }
       />
 
-      
+      {/* 404 PAGE */}
+      <Route
+        path="*"
+        element={
+          <div className="min-h-screen bg-white">
+            <Navbar />
+            <NotFound />
+            <Footer />
+          </div>
+        }
+      />
     </Routes>
   );
 }

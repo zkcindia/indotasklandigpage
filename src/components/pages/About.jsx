@@ -32,7 +32,7 @@ export default function About() {
           </div>
           
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Built for 
+            Built for{" "}
             <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent ml-3">
               Real Accountability
             </span>

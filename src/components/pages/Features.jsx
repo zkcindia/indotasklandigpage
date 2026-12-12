@@ -23,9 +23,9 @@ export default function FeaturesSection() {
         {/* Header */}
         <div className="text-center mb-20">
 
-          <h2 className="text-4xl font-bold text-gray-900">
+          <h1 className="text-4xl font-bold text-gray-900">
             Designed for Real Operational Teams
-          </h2>
+          </h1>
 
           <p className="mt-4 text-gray-600 max-w-3xl mx-auto text-lg">
             IndoTask brings structure, accountability, and verification into
@@ -36,11 +36,11 @@ export default function FeaturesSection() {
 
 
         {/* Feature Blocks */}
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
 
 
           {/* 1. Task Workflow */}
-          <div className="rounded-2xl border bg-white p-8 shadow-xl">
+          <div className="min-w-0 rounded-2xl border bg-white p-5 sm:p-8 shadow-xl">
 
             <div className="flex items-center gap-3 mb-6">
 
@@ -83,7 +83,7 @@ export default function FeaturesSection() {
 
 
           {/* 2. Team Boards */}
-          <div className="rounded-2xl border bg-white p-8 shadow-xl">
+          <div className="min-w-0 rounded-2xl border bg-white p-5 sm:p-8 shadow-xl">
 
             <div className="flex items-center gap-3 mb-6">
 
@@ -125,7 +125,7 @@ export default function FeaturesSection() {
 
 
           {/* 3. Role Verification */}
-          <div className="rounded-2xl border bg-white p-8 shadow-xl">
+          <div className="min-w-0 rounded-2xl border bg-white p-5 sm:p-8 shadow-xl">
 
             <div className="flex items-center gap-3 mb-6">
 
@@ -160,7 +160,7 @@ export default function FeaturesSection() {
 
 
           {/* 4. Date + Image Proof */}
-          <div className="rounded-2xl border bg-white p-8 shadow-xl">
+          <div className="min-w-0 rounded-2xl border bg-white p-5 sm:p-8 shadow-xl">
 
             <div className="flex items-center gap-4 mb-6">
 
@@ -203,7 +203,7 @@ export default function FeaturesSection() {
 
 
           {/* 5. SOP Management */}
-          <div className="rounded-2xl border bg-white p-8 shadow-xl">
+          <div className="min-w-0 rounded-2xl border bg-white p-5 sm:p-8 shadow-xl">
 
             <div className="flex items-center gap-3 mb-6">
 
@@ -265,7 +265,7 @@ export default function FeaturesSection() {
 
 
           {/* 6. User Management */}
-          <div className="rounded-2xl border bg-white p-8 shadow-xl">
+          <div className="min-w-0 rounded-2xl border bg-white p-5 sm:p-8 shadow-xl">
 
             <div className="flex items-center gap-3 mb-6">
 

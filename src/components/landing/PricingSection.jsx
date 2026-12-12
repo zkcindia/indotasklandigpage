@@ -18,10 +18,9 @@ const PricingSection = () => {
       price: 0,
       // period: "forever",
       perks: ["Limited to 1 team", "expires in 7 days."],
-      cta: "free for 7 days",
+      cta: "Start Free Trial",
       icon: <FaStar className="h-5 w-5 text-blue-500" />,
       color: "blue",
-      active: true,
     },
     {
       name: "Premium",
@@ -232,7 +231,7 @@ const PricingSection = () => {
                   if (plan.active || plan.comingSoon) {
                     return;
                   }
-                  if (plan.name === "Premium") {
+                  if (plan.name === "Premium" || plan.name === "Demo") {
                     window.open("https://app.indotask.com/login", "_blank");
                   }
                   // Handle other plan actions here
