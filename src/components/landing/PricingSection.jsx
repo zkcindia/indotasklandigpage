@@ -9,7 +9,9 @@ import {
 } from "react-icons/fa";
 
 const PricingSection = () => {
-  const [billingAnnual, setBillingAnnual] = useState(true);
+  const [billingAnnual, setBillingAnnual] = useState(false);
+  const discount = 20;
+  const monthlyRate = (base) => billingAnnual ? base * (100 - discount) / 100 : base;
 
   const plans = [
     {
@@ -17,16 +19,16 @@ const PricingSection = () => {
       tagline: "Trial users",
       price: 0,
       // period: "forever",
-      perks: ["Limited to 1 team", "expires in 7 days."],
-      cta: "free for 7 days",
+      perks: ["Limited to 1 team", "Expires in 7 days"],
+      cta: "Start Free Trial",
       icon: <FaStar className="h-5 w-5 text-blue-500" />,
       color: "blue",
-      active: true,
+      trial: true,
     },
     {
       name: "Premium",
-      tagline: "Large business",
-      price: billingAnnual ? 1499 : 2000,
+      tagline: "Large businesses",
+      price: monthlyRate(2000),
       period: "month",
       perks: [
         "Multiple Admins.",
@@ -35,7 +37,6 @@ const PricingSection = () => {
         "Unlimited Items.",
         "Role-based Access Control.",
         "Advanced Analytics Dashboard.",
-        "More..",
       ],
       highlighted: true,
       cta: "Upgrade now",
@@ -45,7 +46,7 @@ const PricingSection = () => {
     {
       name: "Enterprise",
       tagline: "For large teams",
-      price: billingAnnual ? 3000 : 2500,
+      price: monthlyRate(2500),
       period: "month",
       perks: [
         "HQ dashboard",
@@ -84,7 +85,7 @@ const PricingSection = () => {
         <div className="flex justify-center mb-6 md:mb-8">
           <div className="inline-flex items-center bg-gray-100 rounded-full p-1">
             <button
-              onClick={() => setBillingAnnual(false)}
+              aria-pressed={!billingAnnual} onClick={() => setBillingAnnual(false)}
               className={`px-4 md:px-6 py-2 rounded-full text-sm font-medium transition-all ${
                 !billingAnnual
                   ? "bg-white text-blue-600 shadow-md"
@@ -94,14 +95,14 @@ const PricingSection = () => {
               Monthly
             </button>
             <button
-              onClick={() => setBillingAnnual(true)}
+              aria-pressed={billingAnnual} onClick={() => setBillingAnnual(true)}
               className={`px-4 md:px-6 py-2 rounded-full text-sm font-medium transition-all ${
                 billingAnnual
                   ? "bg-white text-blue-600 shadow-md"
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              Yearly <span className="text-green-600 ml-1">(Save 20%)</span>
+              Yearly <span className="text-green-600 ml-1">(Save {discount}%)</span>
             </button>
           </div>
         </div>
@@ -112,7 +113,7 @@ const PricingSection = () => {
             <div
               key={i}
               className={`bg-white rounded-xl border flex flex-col h-full ${
-                plan.active
+                plan.trial
                   ? "border-green-500 border-2 shadow-xl transform hover:scale-[1.02] transition-transform"
                   : plan.highlighted
                     ? "border-blue-500 shadow-xl transform hover:scale-[1.02] transition-transform"
@@ -121,15 +122,6 @@ const PricingSection = () => {
                       : "border-gray-200 shadow-lg hover:shadow-xl transition-shadow"
               } p-5 md:p-6 relative overflow-hidden`}
             >
-              {/* Active Plan Badge for Demo */}
-              {plan.active && (
-                <div className="absolute top-4 right-4">
-                  <div className="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-medium shadow">
-                    Currently Active
-                  </div>
-                </div>
-              )}
-
               {/* Coming Soon Badge for Enterprise */}
               {plan.comingSoon && (
                 <div className="absolute top-4 right-4">
@@ -181,17 +173,17 @@ const PricingSection = () => {
                         plan.comingSoon ? "text-gray-400" : "text-gray-900"
                       }`}
                     >
-                      ₹{plan.price}
+                      ₹{plan.price.toLocaleString("en-IN")}
                     </span>
                     {plan.period !== "forever" && (
                       <span className="text-gray-500 ml-2">/month</span>
                     )}
                   </div>
-                  {plan.period === "forever" ? (
-                    <p className="text-gray-500 text-sm mt-1">Free forever</p>
-                  ) : billingAnnual ? (
-                    <p className="text-green-600 text-sm mt-1"></p>
-                  ) : null}
+                  {billingAnnual && !plan.trial && (
+                    <p className="text-green-700 text-sm mt-1">
+                      ₹{(plan.price * 12).toLocaleString("en-IN")} billed annually
+                    </p>
+                  )}
 
                   {/* Coming Soon Message */}
                   {plan.comingSoon && (
@@ -224,23 +216,12 @@ const PricingSection = () => {
                 </div>
               </div>
 
-              {/* CTA Button - Always at bottom */}
-              {/* CTA Button - Always at bottom */}
+              {plan.trial && <p className="mb-3 text-sm">Choose Create Organization on the next screen.</p>}
               <button
-                disabled={plan.active || plan.comingSoon}
-                onClick={() => {
-                  if (plan.active || plan.comingSoon) {
-                    return;
-                  }
-                  if (plan.name === "Premium") {
-                    window.open("https://app.indotask.com/login", "_blank");
-                  }
-                  // Handle other plan actions here
-                }}
+                disabled={plan.comingSoon}
+                onClick={() => window.location.assign("https://app.indotask.com/login")}
                 className={`w-full py-3 rounded-xl font-semibold transition-all duration-300 mt-auto ${
-                  plan.active
-                    ? "bg-gray-100 text-gray-400 cursor-not-allowed opacity-70"
-                    : plan.comingSoon
+                  plan.comingSoon
                       ? "bg-gray-100 text-gray-400 cursor-not-allowed opacity-70 border border-gray-200"
                       : plan.highlighted
                         ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-600 hover:to-blue-700 hover:shadow-lg"
@@ -249,11 +230,7 @@ const PricingSection = () => {
                           : "border-2 border-blue-500 text-blue-600 hover:bg-blue-50"
                 }`}
               >
-                {plan.active
-                  ? "Already on Demo Plan"
-                  : plan.comingSoon
-                    ? "Coming Soon"
-                    : plan.cta}
+                {plan.comingSoon ? "Coming Soon" : plan.cta}
               </button>
 
               {/* Starter Plan Note */}
