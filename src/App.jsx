@@ -99,7 +99,7 @@
 
 
 // src/App.jsx
-import React, { useState , useEffect } from "react";
+import React, { useEffect } from "react";
 import { Routes, Route , useLocation } from "react-router-dom";
 
 import Navbar from "./components/landing/Navbar";
@@ -119,7 +119,6 @@ import Terms from "./components/pages/Terms";
 import PrivacyPolicy from "./components/pages/PrivacyPolicy";
 
 export default function TeamForTasksSite() {
-  const [billingAnnual, setBillingAnnual] = useState(true);
   const location = useLocation();
 
     useEffect(() => {
