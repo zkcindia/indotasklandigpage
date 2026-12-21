@@ -49,34 +49,17 @@ const HeroSection = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap gap-4 justify-center mb-12">
-{/* <button
-  onClick={() =>
-    document.getElementById("pricing")?.scrollIntoView({
-      behavior: "smooth",
-    })
-  }
-  className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition"
->
-  Start Free Trial
-</button> */}
-
-              {/* onClick={() => (window.location.href = "https://app.indotask.com")} */}
-
-<button
-  onClick={() =>
-(window.location.href = "https://app.indotask.com")}
-  className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition"
->
-  Start Free Trial
-</button>
-
-            
-<WatchDemoPopup>
+            <a href="https://app.indotask.com/login"
+              className="px-8 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition">
+              Start Free Trial
+            </a>
+            <WatchDemoPopup>
   <button className="px-8 py-3 bg-white text-gray-800 font-semibold rounded-xl border border-gray-300 hover:border-blue-400 flex items-center transition">
     <FaPlay className="mr-3 text-blue-600" />
-    Watch Demo
+    View Product Tour
   </button>
 </WatchDemoPopup>
+            <p className="w-full text-sm">New here? Select Create Organization on the sign-in screen to start your trial.</p>
           </div>
           
    
@@ -155,7 +138,7 @@ const HeroSection = () => {
     </div>
     <div className="font-medium text-sm">Bulk Tasks</div>
     <div className="text-xs text-gray-500">
-      Bulk Task assign
+      Assign Tasks in Bulk
     </div>
   </div>
 
@@ -163,7 +146,7 @@ const HeroSection = () => {
     <div className="h-10 w-10 bg-teal-100 rounded-lg flex items-center justify-center mx-auto mb-2">
       <FaUsers className="h-5 w-5 text-teal-600" />
     </div>
-    <div className="font-medium text-sm">User Managments</div>
+    <div className="font-medium text-sm">User Management</div>
     <div className="text-xs text-gray-500">
       User Controls
     </div>
@@ -183,7 +166,7 @@ const HeroSection = () => {
             <img
               src="/images/taskimg3.png"
               alt="IndoTask Dashboard Preview"
-              className="w-full h-[650px] object-contain bg-transparent"
+              className="w-full h-auto max-h-[650px] object-contain bg-transparent"
             />
           </div>
         </div>

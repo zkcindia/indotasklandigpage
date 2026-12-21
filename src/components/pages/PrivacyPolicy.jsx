@@ -7,7 +7,7 @@ const PrivacyPolicy = () => {
         Privacy Policy
       </h1>
 
-      <p className="mb-4">Effective Date: [28.03.2026]</p>
+      <p className="mb-4">Effective Date: 28 March 2026</p>
 
       <p className="mb-4">
         Welcome to IndoTask (https://www.indotask.com). This Privacy Policy
