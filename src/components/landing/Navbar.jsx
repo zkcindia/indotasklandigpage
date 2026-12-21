@@ -1,11 +1,27 @@
 // src/components/landing/Navbar.jsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { FaBars, FaXmark, FaListCheck } from "react-icons/fa6";
+
+const pageTitles = {
+  "/": "Task Management for Teams",
+  "/about": "About Us",
+  "/features": "Features",
+  "/contactus": "Contact Us",
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms and Conditions",
+  "/watchdemopopup": "Product Tour",
+};
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const path = location.pathname.replace(/\/+$/, "").toLowerCase() || "/";
+    const title = pageTitles[path];
+    document.title = title ? title + " | IndoTask" : "IndoTask";
+  }, [location.pathname]);
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -68,6 +84,10 @@ const Navbar = () => {
           {/* Mobile Menu Button */}
           <button
             className="md:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+            type="button"
+            aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isMenuOpen}
+            aria-controls={isMenuOpen ? "mobile-navigation" : undefined}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
@@ -80,7 +100,7 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-100">
+          <div id="mobile-navigation" className="md:hidden py-4 border-t border-gray-100">
             <div className="flex flex-col space-y-2">
               {navLinks.map((link) => (
                 <NavLink
