@@ -28,13 +28,25 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (loading) return;
+    const payload = Object.fromEntries(
+      Object.entries(formData).map(([key, value]) => [key, value.trim()])
+    );
+    if (!payload.name || !payload.message || !payload.email) {
+      alert("Enter your name, email and message.");
+      return;
+    }
+    if (!/^\+?[0-9(). -]+$/.test(payload.phone) || !/^[0-9]{7,15}$/.test(payload.phone.replace(/\D/g, ""))) {
+      alert("Enter a phone number with 7 to 15 digits, including any country code.");
+      return;
+    }
+
     try {
       setLoading(true);
 
       const response = await axios.post(
-        // "http://192.168.29.78:8000/superadmin/contact/",
-                "https://indotaskbg.indotask.com/superadmin/contact/",
-        formData,
+        "https://indotaskbg.indotask.com/superadmin/contact/",
+        payload,
         {
           headers: {
             "Content-Type": "application/json",
@@ -53,7 +65,7 @@ export default function Contact() {
         message: "",
       });
     } catch (error) {
-      console.error("Contact form error:", error);
+
 
       alert(
         error.response?.data?.message ||
@@ -168,7 +180,7 @@ export default function Contact() {
 
                 {/* Name */}
                 <div>
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label htmlFor="contact-name" className="text-xs font-semibold text-gray-700">
                     Name
                   </label>
 
@@ -178,7 +190,7 @@ export default function Contact() {
 
                     <input
                       type="text"
-                      name="name"
+                      id="contact-name" name="name"
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your name"
@@ -202,7 +214,7 @@ export default function Contact() {
 
                 {/* Email */}
                 <div>
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label htmlFor="contact-email" className="text-xs font-semibold text-gray-700">
                     Email
                   </label>
 
@@ -212,7 +224,7 @@ export default function Contact() {
 
                     <input
                       type="email"
-                      name="email"
+                      id="contact-email" name="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Your email"
@@ -238,7 +250,7 @@ export default function Contact() {
 
               {/* Phone */}
               <div>
-                <label className="text-xs font-semibold text-gray-700">
+                <label htmlFor="contact-phone" className="text-xs font-semibold text-gray-700">
                   Phone Number
                 </label>
 
@@ -248,7 +260,7 @@ export default function Contact() {
 
                   <input
                     type="tel"
-                    name="phone"
+                    id="contact-phone" name="phone"
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="Your phone number"
@@ -272,7 +284,7 @@ export default function Contact() {
 
               {/* Message */}
               <div>
-                <label className="text-xs font-semibold text-gray-700">
+                <label htmlFor="contact-message" className="text-xs font-semibold text-gray-700">
                   Message
                 </label>
 
@@ -281,7 +293,7 @@ export default function Contact() {
                   <FaCommentAlt className="absolute left-3 top-3 text-gray-400 text-xs" />
 
                   <textarea
-                    name="message"
+                    id="contact-message" name="message"
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
