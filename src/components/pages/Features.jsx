@@ -23,9 +23,9 @@ export default function FeaturesSection() {
         {/* Header */}
         <div className="text-center mb-20">
 
-          <h2 className="text-4xl font-bold text-gray-900">
+          <h1 className="text-4xl font-bold text-gray-900">
             Designed for Real Operational Teams
-          </h2>
+          </h1>
 
           <p className="mt-4 text-gray-600 max-w-3xl mx-auto text-lg">
             IndoTask brings structure, accountability, and verification into
