@@ -86,7 +86,7 @@ export default function WatchDemoPopup({ children }) {
               title="IndoTask Demo"
               controls
               autoPlay
-              muted
+              // muted
               playsInline
             />
           </div>
