@@ -25,13 +25,40 @@ export default function WatchDemoPopup({ children }) {
   if (!children) return tour;
   return (
     <>
-      <span onClick={() => { dialog.current.showModal(); dialog.current.scrollTop = 0; }}>{children}</span>
-      <dialog ref={dialog} aria-label="IndoTask product tour" className="m-auto max-h-[85dvh] w-[94vw] max-w-3xl rounded-xl backdrop:bg-black/60">
-        <form method="dialog" className="sticky top-0 bg-white p-2 text-right">
-          <button className="rounded-lg px-4 py-2 text-blue-700">Close tour</button>
-        </form>
-        {tour}
-      </dialog>
+      {/* TRIGGER */}
+      <span onClick={() => setOpen(true)}>
+        {children}
+      </span>
+
+      {/* POPUP */}
+      {open && (
+        <div
+          className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-4xl bg-black rounded-xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setOpen(false)}
+              className="absolute top-3 right-4 text-white text-2xl"
+            >
+              ✕
+            </button>
+
+<video
+  className="w-full aspect-video"
+  src="/videos/IndoTask-Intro-WhatsApp.mp4"
+  title="IndoTask Demo"
+  controls
+  autoPlay
+  muted
+  playsInline
+/>
+          </div>
+        </div>
+      )}
     </>
   );
 }
